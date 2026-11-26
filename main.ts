@@ -11,9 +11,11 @@ const LINE =
 
 const OUTPUT_FILE = "/output/entry.txt";
 
+const MAX_CHARS = 200; // the competition's gate cap
+
 const length = [...LINE].length;
-if (length < 1 || length > 200 || LINE.trim().length === 0) {
-  throw new Error(`Line is ${length} characters; the gate requires 1-200 non-blank characters.`);
+if (length < 1 || length > MAX_CHARS || LINE.trim().length === 0) {
+  throw new Error(`Line is ${length} characters; the gate requires 1-${MAX_CHARS} non-blank characters.`);
 }
 
 mkdirSync("/output", { recursive: true });
